@@ -1,0 +1,21 @@
+PS C:\Users\ameni\lou\D-PIIM\LabsGit\Projet-Locust> cd app
+PS ...\Projet-Locust\app> ..\.venv\Scripts\python -m pytest -v
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\ameni\lou\D-PIIM\LabsGit\Projet-Locust\.venv\Scripts\python.exe
+rootdir: C:\Users\ameni\lou\D-PIIM\LabsGit\Projet-Locust\app
+plugins: anyio-4.16.0, locust-2.48.0
+collecting ... collected 10 items
+
+test_main.py::test_root PASSED                                           [ 10%]
+test_main.py::test_greeting PASSED                                       [ 20%]
+test_main.py::test_addition PASSED                                       [ 30%]
+test_main.py::test_multiplication PASSED                                 [ 40%]
+test_main.py::test_soustraction PASSED                                   [ 50%]
+test_main.py::test_soustraction_negative PASSED                          [ 60%]
+test_main.py::test_division PASSED                                       [ 70%]
+test_main.py::test_division_par_zero PASSED                              [ 80%]
+test_main.py::test_get_ip_ok PASSED                                      [ 90%]
+test_main.py::test_get_ip_fallback PASSED                                [100%]
+
+
+======================== 10 passed, 1 warning in 1.10s ========================

@@ -1,0 +1,15 @@
+PS C:\Users\ameni\lou\D-PIIM\LabsGit\Projet-Locust> py -3.11 -m venv .venv
+PS C:\Users\ameni\lou\D-PIIM\LabsGit\Projet-Locust> .\.venv\Scripts\python -m pip install --use-feature=truststore -r requirements.txt
+Requirement already satisfied: fastapi (from -r requirements.txt (line 1)) (0.167.0)
+Requirement already satisfied: uvicorn (from -r requirements.txt (line 2)) (0.56.0)
+Requirement already satisfied: httpx (from -r requirements.txt (line 3)) (0.29.0)
+Requirement already satisfied: pytest (from -r requirements.txt (line 4)) (9.2.0)
+Requirement already satisfied: locust (from -r requirements.txt (line 5)) (2.48.0)
+PS C:\Users\ameni\lou\D-PIIM\LabsGit\Projet-Locust> .\.venv\Scripts\python -m pip list | Select-String "fastapi|uvicorn|locust|pytest"
+fastapi            0.167.0
+httpx              0.29.0
+locust             2.48.0
+pytest             9.2.0
+uvicorn            0.56.0
+PS C:\Users\ameni\lou\D-PIIM\LabsGit\Projet-Locust> .\.venv\Scripts\locust --version
+locust 2.48.0 from C:\Users\ameni\lou\D-PIIM\LabsGit\Projet-Locust\.venv\Lib\site-packages\locust (Python 3.11.9)

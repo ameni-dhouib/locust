@@ -1,0 +1,8 @@
+PS ...\Projet-Locust\app> ..\.venv\Scripts\uvicorn main:app --port 8000
+INFO:     Started server process [42680]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52564 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52565 - "GET /addition?a=2&b=3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52566 - "GET /division?a=1&b=0 HTTP/1.1" 400 Bad Request

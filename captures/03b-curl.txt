@@ -1,0 +1,6 @@
+PS C:\Users\ameni\lou\D-PIIM\LabsGit\Projet-Locust> curl.exe http://127.0.0.1:8000/
+{"message":"it works !","version":"dev"}
+PS C:\Users\ameni\lou\D-PIIM\LabsGit\Projet-Locust> curl.exe "http://127.0.0.1:8000/addition?a=2&b=3"
+{"result":5}
+PS C:\Users\ameni\lou\D-PIIM\LabsGit\Projet-Locust> curl.exe "http://127.0.0.1:8000/division?a=1&b=0"
+{"detail":"Division par zéro impossible"}
