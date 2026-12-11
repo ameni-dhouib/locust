@@ -1,0 +1,26 @@
+PS C:\Users\ameni\lou\D-PIIM\LabsGit\Projet-Locust> docker build --secret id=extra_ca,src=..\TP4\exercice2\ca.pem --build-arg APP_VERSION=docker-1.0 -t projet-locust-api:1.0 .\app
+#1 [internal] load build definition from Dockerfile
+#1 DONE 0.1s
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#3 [auth] library/python:pull token for registry-1.docker.io
+#3 DONE 0.0s
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 3.1s
+#4 [internal] load .dockerignore
+#4 DONE 0.0s
+#5 [internal] load build context
+#5 DONE 0.1s
+#6 [stage-0 1/5] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#6 DONE 0.1s
+#7 [stage-0 2/5] WORKDIR /app
+#8 [stage-0 3/5] COPY requirements-prod.txt .
+#9 [stage-0 4/5] RUN --mount=type=secret,id=extra_ca     if [ -s /run/secrets/extra_ca ]; then       cat "$(python -c 'import pip._vendor.certifi as c; print(c.where())')" /run/secrets/extra_ca > /tmp/ca.pem;       export PIP_CERT=/tmp/ca.pem;     fi;     pip install --no-cache-dir -r requirements-prod.txt && rm -f /tmp/ca.pem
+#9 16.48 Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 fastapi-0.167.0 h11-0.16.0 idna-3.22 opentelemetry-api-1.46.1 pydantic-2.14.4 pydantic-core-2.50.5 starlette-1.10.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.56.0
+#9 DONE 17.4s
+#10 [stage-0 5/5] COPY main.py .
+#10 DONE 0.1s
+#11 naming to docker.io/library/projet-locust-api:1.0 0.0s done
+#11 DONE 1.9s
+PS C:\Users\ameni\lou\D-PIIM\LabsGit\Projet-Locust> docker images projet-locust-api
+IMAGE                   ID             DISK USAGE   CONTENT SIZE   EXTRA
+projet-locust-api:1.0   c8e74a54d55e        212MB         51.3MB        

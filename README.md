@@ -37,7 +37,8 @@ Types de tests réalisés dans ce projet :
 Projet-Locust/
 ├── app/                     # API FastAPI (TP5) + tests unitaires + Dockerfile
 │   ├── main.py
-│   └── test_main.py
+│   ├── test_main.py
+│   └── Dockerfile           # image déployée en local (section 5.3)
 ├── locustfile.py            # scénario principal (ApiUser) + seuils de qualité
 ├── locustfile_stress.py     # test de stress par paliers (LoadTestShape)
 ├── locustfile_capacite.py   # test de capacité (aucune pause entre requêtes)
@@ -151,6 +152,33 @@ Chaque scénario produit dans `rapports/` un rapport HTML (graphiques) et des CS
 > se rabattre sur IPv4. Le premier smoke test affichait un p95 de **2 076 ms**, uniquement à
 > cause de ce délai. En ciblant `http://127.0.0.1:8000`, le p95 tombe à **31 ms**.
 
+### 5.3 Déploiement Docker local et tests contre le conteneur
+
+L'API est aussi déployée telle qu'elle serait livrée : dans un conteneur Docker construit à
+partir du [`Dockerfile`](app/Dockerfile) du TP5.
+
+```powershell
+# Build (le certificat racine du proxy/antivirus est passé en secret BuildKit,
+# il n'est jamais copié dans l'image)
+docker build --secret id=extra_ca,src=..\TP4\exercice2\ca.pem --build-arg APP_VERSION=docker-1.0 -t projet-locust-api:1.0 .\app
+
+# Lancement : port 80 du conteneur publié sur le port 8888 de la machine
+docker run -d --name api-locust -p 8888:80 projet-locust-api:1.0
+curl.exe http://127.0.0.1:8888/          # {"message":"it works !","version":"docker-1.0"}
+
+# Mêmes scénarios Locust, contre le conteneur (rapports préfixés par docker-)
+.\run_tests.ps1 smoke  -Cible docker
+.\run_tests.ps1 charge -Cible docker
+.\run_tests.ps1 stress -Cible docker
+docker stats api-locust --no-stream      # CPU / mémoire du conteneur pendant le test
+
+# Nettoyage
+docker rm -f api-locust
+```
+
+> Les ports 8080 et 8090 sont déjà pris sur la machine de test (listener Oracle et nginx).
+> C'est pour cela que le conteneur est publié sur le port 8888.
+
 ## 6. Résultats
 
 Mesures réalisées sur un portable Intel Core i5-1235U (10 cœurs), avec l'API et Locust
@@ -164,6 +192,20 @@ sur la même machine.
 | 04 Capacité, 1 worker uvicorn | 200 sans pause | 20 629 | 0 % | 461 | 308 ms | 270 ms | 630 ms | ❌ |
 | 04 Capacité, 4 workers uvicorn | 200 sans pause | 19 352 | 0 % | 435 | 364 ms | 370 ms | 560 ms | ❌ |
 | 05 Capacité, Locust distribué (4 workers) | 200 sans pause | 20 672 | 0 % | 461 | 282 ms | 240 ms | 660 ms | ❌ |
+
+### API déployée dans Docker (port 8888)
+
+| Scénario | Requêtes | Échecs | Débit | Moyenne | p95 | Seuils |
+|---|---|---|---|---|---|---|
+| Smoke (5 utilisateurs) | 69 | 0 % | 2,5 req/s | 18 ms | 49 ms | ✅ |
+| Charge (100 utilisateurs) | 2 876 | 0 % | 49 req/s | 20 ms | 40 ms | ✅ |
+| Stress (50 → 500 → 50) | 11 054 | 0 % | 110 req/s | 40 ms | 160 ms | ✅ |
+
+Au plus fort du stress test (500 utilisateurs), `docker stats` indique 57 % d'un cœur CPU et
+45 Mo de RAM pour le conteneur. L'image livrée tient la charge sans erreur. Le temps de
+réponse est un peu plus élevé qu'en lancement direct (p95 160 ms contre 46 ms en stress) :
+chaque requête traverse la redirection de port de Docker Desktop (WSL 2). Ces tests ont été
+faits sur batterie, la comparaison reste donc indicative.
 
 ### Analyse
 

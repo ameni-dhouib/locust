@@ -1,0 +1,3 @@
+PS C:\Users\ameni\lou\D-PIIM\LabsGit\Projet-Locust> docker stats api-locust --no-stream
+CONTAINER ID   NAME         CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O   PIDS
+ae0726523b1b   api-locust   57.17%    44.57MiB / 5.654GiB   0.77%     3.62MB / 2.93MB   86kB / 0B   35

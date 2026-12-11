@@ -7,15 +7,26 @@
 # Utilisation : .\run_tests.ps1            (tous les scénarios)
 #               .\run_tests.ps1 smoke      (un seul scénario : smoke, charge, stress)
 #               .\run_tests.ps1 capacite -Workers 4   (débit max, voir plus bas)
+#
+# Cible Docker : l'API tourne dans un conteneur publié sur le port 8888
+#   docker run -d --name api-locust -p 8888:80 projet-locust-api:1.0
+#   .\run_tests.ps1 smoke -Cible docker     (rapports préfixés par "docker-")
 
-param([string]$Scenario = "all", [int]$Workers = 1)
+param([string]$Scenario = "all", [int]$Workers = 1, [string]$Cible = "local")
 
 $locust = Join-Path $PSScriptRoot ".venv\Scripts\locust.exe"
-$host_  = "http://127.0.0.1:8000"
+if ($Cible -eq "docker") {
+    $host_ = "http://127.0.0.1:8888"
+    $prefixe = "docker-"
+} else {
+    $host_ = "http://127.0.0.1:8000"
+    $prefixe = ""
+}
 $out    = Join-Path $PSScriptRoot "rapports"
 New-Item -ItemType Directory -Force $out | Out-Null
 
 function Invoke-Scenario($nom, $fichier, $extra) {
+    $nom = "$prefixe$nom"
     Write-Host "`n=== Scenario : $nom ===" -ForegroundColor Cyan
     & $locust -f (Join-Path $PSScriptRoot $fichier) --host $host_ --headless `
         --html "$out\$nom.html" --csv "$out\$nom" --only-summary @extra

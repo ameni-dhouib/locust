@@ -1,0 +1,32 @@
+PS C:\Users\ameni\lou\D-PIIM\LabsGit\Projet-Locust> .\run_tests.ps1 stress -Cible docker
+
+=== Scenario : docker-03-stress ===
+[2026-12-11 01:16:50,034] Lou-GPT/WARNING/locust.main: --run-time, --users or --spawn-rate have no impact on LoadShapes unless the shape class explicitly reads them. See: docs.locust.io/en/stable/configuration.html#use-common-options
+[2026-12-11 01:16:50,034] Lou-GPT/WARNING/locust.main: The following option(s) will be ignored: --users, --spawn-rate, --run-time
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+GET      GET /                                                                           2169     0(0.00%) |     38      10     611     21 |   21.55        0.00
+GET      GET /addition                                                                   2246     0(0.00%) |     37      10     491     21 |   22.32        0.00
+GET      GET /division                                                                   1487     0(0.00%) |     44      10     616     22 |   14.77        0.00
+GET      GET /division (b=0)                                                              744     0(0.00%) |     39      11     488     21 |    7.39        0.00
+GET      GET /greeting                                                                   1470     0(0.00%) |     38      11     490     22 |   14.61        0.00
+GET      GET /multiplication                                                             1478     0(0.00%) |     41      10     613     21 |   14.69        0.00
+GET      GET /soustraction                                                               1460     0(0.00%) |     41      10     613     21 |   14.51        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     11054     0(0.00%) |     40      10     616     21 |  109.83        0.00
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+GET      GET /                                                                                  21     26     32     38     77    150    240    370    490    610    610   2169
+GET      GET /addition                                                                          21     25     30     35     83    150    210    290    460    490    490   2246
+GET      GET /division                                                                          22     27     34     41    100    170    260    370    610    616    616   1487
+GET      GET /division (b=0)                                                                    21     27     31     37     89    150    240    320    488    488    488    744
+GET      GET /greeting                                                                          22     27     32     37     67    140    220    310    470    490    490   1470
+GET      GET /multiplication                                                                    21     27     33     39     95    170    250    310    610    610    610   1478
+GET      GET /soustraction                                                                      21     26     33     40    100    170    250    320    480    610    610   1460
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                             21     26     32     38     87    160    240    320    490    610    616  11054
+
+SEUILS RESPECTES : erreurs 0.00%, moyenne 40 ms, p95 160 ms
+Code de sortie : 0 (0 = seuils respectes)
